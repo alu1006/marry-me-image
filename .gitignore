@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+dist/
+build/
+*.egg
+
+# 環境
+.env
+.venv
+venv/
+ENV/
+
+# 上傳的檔案（本地開發用）
+uploads/*
+!uploads/.gitkeep
+
+# 資料檔案
+data.json
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store

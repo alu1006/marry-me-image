@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💍 Marry.me 圖床</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="background-decoration"></div>
+    
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">💍</span>
+                <h1>Marry.me 圖床</h1>
+            </div>
+            <p class="tagline">上傳圖片，獲得永久短網址</p>
+        </header>
+
+        <!-- 上傳區域 -->
+        <div class="upload-section">
+            <div class="upload-zone" id="uploadZone">
+                <div class="upload-content">
+                    <div class="upload-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="17 8 12 3 7 8"/>
+                            <line x1="12" y1="3" x2="12" y2="15"/>
+                        </svg>
+                    </div>
+                    <h3>拖放圖片到這裡</h3>
+                    <p>或點擊選擇檔案</p>
+                    <span class="supported-formats">支援 PNG, JPG, GIF, WebP, SVG (最大 16MB)</span>
+                </div>
+                <input type="file" id="fileInput" accept="image/*" multiple hidden>
+            </div>
+            
+            <!-- 上傳進度 -->
+            <div class="upload-progress" id="uploadProgress" style="display: none;">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <span class="progress-text" id="progressText">上傳中...</span>
+            </div>
+        </div>
+
+        <!-- 上傳結果 -->
+        <div class="result-section" id="resultSection" style="display: none;">
+            <h2>✨ 上傳成功</h2>
+            <div class="result-card" id="resultCard">
+                <div class="result-preview">
+                    <img id="previewImg" src="" alt="uploaded">
+                </div>
+                <div class="result-links">
+                    <div class="link-group">
+                        <label>短網址</label>
+                        <div class="link-row">
+                            <input type="text" id="shortUrl" readonly>
+                            <button class="copy-btn" data-target="shortUrl">複製</button>
+                        </div>
+                    </div>
+                    <div class="link-group">
+                        <label>Markdown</label>
+                        <div class="link-row">
+                            <input type="text" id="markdownUrl" readonly>
+                            <button class="copy-btn" data-target="markdownUrl">複製</button>
+                        </div>
+                    </div>
+                    <div class="link-group">
+                        <label>HTML</label>
+                        <div class="link-row">
+                            <input type="text" id="htmlUrl" readonly>
+                            <button class="copy-btn" data-target="htmlUrl">複製</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 歷史記錄 -->
+        <div class="history-section">
+            <div class="history-header">
+                <h2>📁 我的圖片</h2>
+                <button class="refresh-btn" id="refreshBtn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="23 4 23 10 17 10"/>
+                        <polyline points="1 20 1 14 7 14"/>
+                        <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="image-grid" id="imageGrid">
+                <div class="loading-placeholder">載入中...</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast 通知 -->
+    <div class="toast" id="toast"></div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
